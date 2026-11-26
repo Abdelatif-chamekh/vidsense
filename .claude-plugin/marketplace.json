@@ -1,0 +1,13 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "vidsense",
+  "description": "VidSense by AlgerixLabs: turn any video into SOPs, notes, course packs and AI datasets.",
+  "owner": { "name": "AlgerixLabs", "url": "https://www.algerixlabs.com" },
+  "plugins": [
+    {
+      "name": "vidsense",
+      "source": ".",
+      "description": "Claude watches a whole video (what is said and what is shown) and turns it into step-by-step procedures, summaries, notes, slides, flashcards, quizzes and AI datasets with timestamps."
+    }
+  ]
+}

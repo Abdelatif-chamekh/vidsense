@@ -1,0 +1,1 @@
+{"question": "What should you do if the DemoERP service is stopped?", "answer": "Start it and check the logs.", "evidence": {"start": "01:16", "end": "01:26"}, "source": "tutorial.mp4", "license": "own"}

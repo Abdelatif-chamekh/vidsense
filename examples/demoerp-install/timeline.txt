@@ -1,0 +1,22 @@
+VIDEO: Installing DemoERP Server | SOURCE: tutorial.mp4 | DURATION: 01:30
+
+## [00:00] CHAPTER: Introduction
+[00:00] SHOWN: Title slide | ON SCREEN: Installing DemoERP Server - A step by step tutorial
+[00:01] SAID: Welcome. Today we install the DemoERP server on Windows.
+
+## [00:15] CHAPTER: Prerequisites
+[00:15] SHOWN: Slide: Step 1 Prerequisites | ON SCREEN: Windows Server 2022, 16 GB RAM, SQL Server 2019
+[00:16] SAID: First, the prerequisites: Windows Server 2022, at least 16 gigabytes of RAM and SQL Server 2019.
+[00:26] SAID: Make sure SQL Server is already installed before you continue.
+
+## [00:35] CHAPTER: Running the installer
+[00:35] SHOWN: Slide: Step 2 Run the installer, with the command line | ON SCREEN: setup.exe /mode=server /port=8124
+[00:36] SAID: Now run setup dot exe in server mode, on port 8124. The installation takes about ten minutes.
+
+## [00:55] CHAPTER: Firewall
+[00:55] SHOWN: Slide: Step 3 Open the firewall (command shortened on screen) | ON SCREEN: netsh advfirewall ... localport=8124
+[00:56] SAID: Next, open port 8124 in the Windows firewall, otherwise clients cannot connect.
+
+## [01:15] CHAPTER: Checking the service
+[01:15] SHOWN: Slide: Step 4 Check the service | ON SCREEN: Services > DemoERP Server > Running
+[01:16] SAID: Finally, open Services and check that DemoERP Server is running. If it is stopped, start it and check the logs.

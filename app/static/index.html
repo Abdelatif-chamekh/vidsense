@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VidSense | AlgerixLabs</title>
+  <meta name="description" content="Turn any video into notes, chapters, flashcards and a quiz.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232346A0'/%3E%3Crect x='6' y='14' width='6' height='4' rx='1' fill='%23fff'/%3E%3Crect x='13' y='14' width='9' height='4' rx='1' fill='%23fff' opacity='.7'/%3E%3Crect x='23' y='14' width='3' height='4' rx='1' fill='%23F0B429'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="VidSense home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">VidSense</span>
+      <span class="brand-by" data-i18n="by">by AlgerixLabs</span>
+    </a>
+  </header>
+
+  <main id="app">
+    <!-- HOME -->
+    <section id="view-home" class="view" hidden>
+      <div class="hero">
+        <h1 data-i18n="heroTitle">Understand any video.</h1>
+        <p class="lede" data-i18n="heroLede">Paste a YouTube link or upload a video. You get notes, chapters, flashcards and a quiz, and every one of them points back to its moment in the video.</p>
+
+        <div class="strip-demo" aria-hidden="true">
+          <span style="--w:18"></span><span style="--w:27"></span><span style="--w:14"></span><span style="--w:24"></span><span style="--w:17"></span>
+          <b style="--x:9"></b><b style="--x:31"></b><b style="--x:38"></b><b style="--x:52"></b><b style="--x:63"></b><b style="--x:71"></b><b style="--x:88"></b>
+        </div>
+
+        <form id="form-youtube" class="source" novalidate>
+          <label class="sr-only" for="yt-url" data-i18n="linkLabel">YouTube link</label>
+          <input id="yt-url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="https://www.youtube.com/watch?v=…" required>
+          <button class="btn primary" type="submit" data-i18n="analyze">Analyze video</button>
+        </form>
+        <div class="or-upload">
+          <span data-i18n="orUpload">No link? Upload a video file instead.</span>
+          <label class="btn ghost file-btn">
+            <input id="file-input" type="file" accept="video/*,.mkv" hidden>
+            <span data-i18n="chooseFile">Choose a file</span>
+          </label>
+        </div>
+        <p id="form-error" class="error" role="alert" hidden></p>
+
+        <fieldset class="options">
+          <legend class="sr-only" data-i18n="options">Options</legend>
+          <div class="opt-row">
+            <span class="opt-label" id="field-label" data-i18n="forWho">Made for</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="field-label">
+              <label><input type="radio" name="field" value="general" checked><span data-i18n="f_general">Everyone</span></label>
+              <label><input type="radio" name="field" value="student"><span data-i18n="f_student">Students</span></label>
+              <label><input type="radio" name="field" value="medical"><span data-i18n="f_medical">Medicine</span></label>
+              <label><input type="radio" name="field" value="business"><span data-i18n="f_business">Business</span></label>
+            </div>
+          </div>
+          <div class="opt-row">
+            <label class="opt-label" for="out-lang" data-i18n="writeIn">Write results in</label>
+            <select id="out-lang">
+              <option value="auto" data-i18n="l_auto">The video's language</option>
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+              <option value="ar">العربية</option>
+            </select>
+          </div>
+          <div class="opt-row">
+            <label class="opt-label" for="engine" data-i18n="engine">Engine</label>
+            <select id="engine"></select>
+          </div>
+        </fieldset>
+      </div>
+
+      <section class="recent" aria-labelledby="recent-title" hidden>
+        <h2 id="recent-title" data-i18n="recent">Your recent videos</h2>
+        <ul id="recent-list"></ul>
+      </section>
+    </section>
+
+    <!-- PROCESSING -->
+    <section id="view-progress" class="view" hidden>
+      <div class="progress-card">
+        <p class="progress-source" id="progress-source"></p>
+        <h1 data-i18n="working">Working on your video</h1>
+        <div class="progress-strip" aria-hidden="true"><span id="progress-fill"></span></div>
+        <ol class="steps" id="steps">
+          <li data-step="fetching" data-i18n="s_fetching">Getting the video</li>
+          <li data-step="listening" data-i18n="s_listening">Listening to what is said</li>
+          <li data-step="looking" data-i18n="s_looking">Looking at what is shown</li>
+          <li data-step="writing" data-i18n="s_writing">Writing your notes</li>
+        </ol>
+        <p class="notice" id="progress-notice" role="status" hidden></p>
+        <p class="hint" data-i18n="leaveHint">Long videos take a few minutes. You can leave this page; the result will be in your recent videos.</p>
+        <div id="progress-error" class="error-block" role="alert" hidden>
+          <p id="progress-error-text"></p>
+          <div class="err-actions">
+            <button class="btn primary" type="button" id="retry-btn" data-i18n="tryAgain">Try again</button>
+            <a class="btn ghost" href="#/" data-i18n="tryAnother">Try another video</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="view-result" class="view" hidden>
+      <div class="result-head">
+        <a class="back" href="#/" data-i18n="newVideo">New video</a>
+        <h1 id="r-title"></h1>
+        <p class="r-meta" id="r-meta"></p>
+        <div class="r-actions">
+          <a class="btn ghost" id="r-export" download data-i18n="downloadNotes">Download notes (.md)</a>
+          <button class="btn ghost danger" id="r-delete" type="button" data-i18n="delete">Delete</button>
+        </div>
+      </div>
+      <p class="disclaimer" id="r-medical" hidden data-i18n="medicalNote">For study only. This is not medical advice: check doses and protocols against official sources.</p>
+
+      <div class="result-grid">
+        <aside class="watch">
+          <div class="player" id="player"></div>
+          <div class="timeline" id="timeline" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-aria="timelineAria" aria-label="Video timeline">
+            <div class="tl-chapters" id="tl-chapters"></div>
+            <div class="tl-marks" id="tl-marks"></div>
+            <div class="tl-head" id="tl-head"></div>
+          </div>
+          <ol class="chapters" id="chapters"></ol>
+        </aside>
+
+        <div class="panel">
+          <div class="tabs" role="tablist" id="tabs">
+            <button role="tab" data-tab="summary" data-i18n="t_summary">Summary</button>
+            <button role="tab" data-tab="notes" data-i18n="t_notes">Notes</button>
+            <button role="tab" data-tab="field" id="tab-field">Key points</button>
+            <button role="tab" data-tab="shown" data-i18n="t_shown">On screen</button>
+            <button role="tab" data-tab="cards" data-i18n="t_cards">Flashcards</button>
+            <button role="tab" data-tab="quiz" data-i18n="t_quiz">Quiz</button>
+            <button role="tab" data-tab="ask" data-i18n="t_ask">Ask</button>
+          </div>
+          <div class="tab-body" id="tab-summary" role="tabpanel"></div>
+          <div class="tab-body prose" id="tab-notes" role="tabpanel" hidden></div>
+          <div class="tab-body" id="tab-field-body" role="tabpanel" hidden></div>
+          <div class="tab-body" id="tab-shown" role="tabpanel" hidden></div>
+          <div class="tab-body" id="tab-cards" role="tabpanel" hidden></div>
+          <div class="tab-body" id="tab-quiz" role="tabpanel" hidden></div>
+          <div class="tab-body" id="tab-ask" role="tabpanel" hidden>
+            <div class="thread" id="thread" aria-live="polite"></div>
+            <div class="suggest" id="suggest"></div>
+            <form id="ask-form" class="ask-form">
+              <label class="sr-only" for="ask-input" data-i18n="askLabel">Your question</label>
+              <input id="ask-input" autocomplete="off" maxlength="2000" data-i18n-ph="askPh" placeholder="Ask anything about this video">
+              <button class="btn primary" type="submit" data-i18n="send">Ask</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>VidSense, <a href="https://www.algerixlabs.com" target="_blank" rel="noopener">AlgerixLabs</a></span>
+  </footer>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

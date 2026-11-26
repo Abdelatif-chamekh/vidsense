@@ -1,0 +1,5 @@
+[{"time": "00:00", "shown": "Title slide", "text": "Installing DemoERP Server - A step by step tutorial"},
+ {"time": "00:15", "shown": "Slide: Step 1 Prerequisites", "text": "Windows Server 2022, 16 GB RAM, SQL Server 2019"},
+ {"time": "00:35", "shown": "Slide: Step 2 Run the installer, with the command line", "text": "setup.exe /mode=server /port=8124"},
+ {"time": "00:55", "shown": "Slide: Step 3 Open the firewall (command shortened on screen)", "text": "netsh advfirewall ... localport=8124"},
+ {"time": "01:15", "shown": "Slide: Step 4 Check the service", "text": "Services > DemoERP Server > Running"}]

@@ -1,0 +1,10 @@
+{
+  "name": "vidsense",
+  "version": "2.0.0",
+  "description": "Turn any video into SOPs, notes, course packs and AI datasets. Every fact links back to its timestamp.",
+  "author": { "name": "AlgerixLabs", "url": "https://www.algerixlabs.com" },
+  "homepage": "https://github.com/Abdelatif-chamekh/vidsense",
+  "repository": "https://github.com/Abdelatif-chamekh/vidsense",
+  "license": "MIT",
+  "keywords": ["video", "youtube", "sop", "notes", "flashcards", "rag", "dataset", "whisper", "ffmpeg"]
+}

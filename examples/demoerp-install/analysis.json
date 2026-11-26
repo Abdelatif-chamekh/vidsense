@@ -1,0 +1,8 @@
+{"type": "tutorial", "language": "en", "audience": "IT administrators",
+ "topics": ["DemoERP Server installation", "Windows Server", "firewall"],
+ "chapters": [{"start": "00:00", "title": "Introduction", "summary": "What will be installed"},
+              {"start": "00:15", "title": "Prerequisites", "summary": "Windows Server 2022, 16 GB RAM, SQL Server 2019 installed first"},
+              {"start": "00:35", "title": "Running the installer", "summary": "setup.exe in server mode on port 8124, about 10 minutes"},
+              {"start": "00:55", "title": "Firewall", "summary": "Open port 8124 so clients can connect"},
+              {"start": "01:15", "title": "Checking the service", "summary": "DemoERP Server must be Running in Services"}],
+ "key_terms": [{"term": "Server mode", "definition": "installer option /mode=server", "time": "00:35"}]}

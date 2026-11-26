@@ -1,0 +1,3 @@
+{"question": "How much RAM does the DemoERP server need?", "answer": "At least 16 GB.", "evidence": {"start": "00:16", "end": "00:24", "quote": "at least 16 gigabytes of RAM"}, "source": "tutorial.mp4", "license": "own"}
+{"question": "Which port does the installer use in server mode?", "answer": "Port 8124.", "evidence": {"start": "00:36", "end": "00:46"}, "source": "tutorial.mp4", "license": "own"}
+{"question": "Why must port 8124 be opened in the firewall?", "answer": "Otherwise clients cannot connect.", "evidence": {"start": "00:56", "end": "01:05"}, "source": "tutorial.mp4", "license": "own"}
